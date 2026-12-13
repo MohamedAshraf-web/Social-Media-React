@@ -10,7 +10,9 @@ const TIMEOUT_MS = 15000;
 const API_MESSAGES = {
   'incorrect email or password': 'البريد أو كلمة المرور غير صحيحة.',
   'invalid email or password': 'البريد أو كلمة المرور غير صحيحة.',
-  'user already exists.': 'الاسم أو البريد مستخدم بالفعل.',
+  'user already exists.': 'الاسم أو البريد مستخدم بالفعل، جرّب غيره.',
+  'username already exists.': 'اسم المستخدم ده محجوز، جرّب اسم تاني.',
+  'email already exists.': 'البريد ده مستخدم بالفعل، جرّب بريد تاني.',
   'post not found': 'المنشور مش موجود.',
   'comment not found': 'التعليق مش موجود.',
   'user not found': 'الحساب مش موجود.',
@@ -59,6 +61,7 @@ function messageFor(status, raw) {
   if (key.includes('fails to match the required pattern')) return PASSWORD_HINT;
   if (status === 401) return 'انتهت الجلسة، سجّل دخولك تاني.';
   if (status === 403) return 'مش مسموح لك تعمل الإجراء ده.';
+  if (status === 409) return 'الاسم أو البريد مستخدم بالفعل، جرّب غيره.';
   if (status === 404) return 'العنصر المطلوب مش موجود.';
   if (status === 429) return 'طلبات كتير في وقت قصير. استنى شوية وجرّب تاني.';
   if (status >= 500) return 'الخدمة مش متاحة دلوقتي، جرّب بعد شوية.';
